@@ -121,79 +121,96 @@
         <div class="subtitle">Il tuo vault personale per le garanzie</div>
 
         <h1>Privacy Policy</h1>
-        <div class="effective">Data di efficacia: 10 febbraio 2026</div>
+        <div class="effective">Ultimo aggiornamento: 15 novembre 2026</div>
 
         <div class="highlight">
-            <p><strong>In breve:</strong> WarrantyVault opera secondo il principio "Privacy by Design" e "Local First". Tutti i tuoi dati rimangono esclusivamente sul tuo dispositivo, cifrati con AES-256. Non raccogliamo, trasmettiamo o conserviamo alcun dato su server remoti.</p>
+            <p><strong>In breve:</strong> WarrantyVault conserva garanzie, scontrini e foto <strong>sul tuo dispositivo</strong>, cifrati con ChaCha20-Poly1305 e con una chiave che resta nel portachiavi del telefono. Non serve un account, non c'è pubblicità e non c'è tracciamento. I tuoi documenti non vengono caricati su server nostri: non ne abbiamo. Lasciano il dispositivo soltanto i dati descritti al punto 7: la verifica dell'abbonamento tramite RevenueCat, a ogni avvio dell'app anche se non acquisti nulla; le metriche d'uso del componente di lettura automatica (Google ML Kit), quando usi quella funzione; su iPhone, l'archivio cifrato (senza la chiave) nei backup di sistema, se li hai attivi; i file che decidi tu di esportare.</p>
         </div>
 
         <h2>1. Titolare del Trattamento</h2>
-        <p>WarrantyVault è un'applicazione sviluppata da Benedetto Riba per la gestione personale delle garanzie dei prodotti acquistati.</p>
+        <p>WarrantyVault è un'applicazione sviluppata da Benedetto Riba per la gestione personale delle garanzie dei prodotti acquistati. Per qualsiasi domanda o richiesta sulla privacy puoi scrivere all'indirizzo indicato al punto 12.</p>
         <div class="highlight">
-            <p>Non esiste un titolare del trattamento esterno poiché non raccogliamo, trasmettiamo o conserviamo alcun dato su server remoti.</p>
+            <p>Lo sviluppatore non riceve e non conserva i tuoi documenti, le foto o i dati che inserisci: restano sul tuo dispositivo. I soli dati che lasciano il dispositivo sono elencati al punto 7, insieme ai soggetti che li ricevono.</p>
         </div>
 
         <h2>2. Dati Trattati</h2>
-        <p>WarrantyVault tratta esclusivamente i seguenti dati, tutti conservati <strong>localmente sul tuo dispositivo</strong> e cifrati:</p>
+        <p><strong>Sul tuo dispositivo</strong>, WarrantyVault conserva:</p>
         <ul>
-            <li><strong>Dati delle garanzie:</strong> nome prodotto, negozio, data di acquisto, durata garanzia, scadenza, categoria, note</li>
-            <li><strong>Prezzo di acquisto:</strong> cifrato in AES-256-CBC (dato sensibile — abitudini di spesa)</li>
-            <li><strong>Foto scontrini:</strong> cifrate su disco con AES-256-CBC, hash SHA-256 di integrità</li>
-            <li><strong>Dati tecnici:</strong> preferenze app, stato autenticazione biometrica, impostazioni notifiche</li>
+            <li><strong>Dati cifrati:</strong> nome del prodotto, nome del venditore, importo pagato e note</li>
+            <li><strong>Foto delle prove d'acquisto:</strong> cifrate su disco, con un'impronta SHA-256 per verificarne l'integrità</li>
+            <li><strong>Dati non cifrati:</strong> categoria, data di acquisto, durata della garanzia e data di scadenza. Servono all'app per ordinare e filtrare l'elenco senza decifrare l'intero archivio: chi ottenesse il file dell'archivio potrebbe ricostruire <em>quando</em> hai comprato qualcosa e per quanto tempo è coperto, ma non <em>che cosa</em> né <em>dove</em></li>
+            <li><strong>Preferenze tecniche:</strong> attivazione dei promemoria, numero di letture automatiche già usate, completamento della presentazione iniziale</li>
+            <li><strong>Chiavi di cifratura:</strong> generate sul dispositivo e conservate nel Keychain (iOS) o nel Keystore (Android)</li>
         </ul>
+        <p><strong>Fuori dal dispositivo</strong> escono soltanto i dati descritti al punto 7 (verifica dell'abbonamento, metriche del componente di lettura automatica, backup di sistema su iPhone, file esportati da te).</p>
         <p><strong>Dati NON raccolti:</strong></p>
         <ul>
             <li>Dati di geolocalizzazione</li>
-            <li>Dati di identificazione personale (nome, email, telefono)</li>
-            <li>Dati di pagamento reali</li>
+            <li>Dati di identificazione personale (nome, email, telefono): non esiste un account</li>
+            <li>Dati della carta o del metodo di pagamento: gli acquisti sono gestiti dallo store</li>
             <li>Contatti o rubrica</li>
             <li>Cronologia di navigazione</li>
-            <li>Analytics, telemetria o tracking di alcun tipo</li>
+            <li>Identificatore pubblicitario, pubblicità e tracciamento</li>
+            <li>Analytics o crash reporting aggiunti dallo sviluppatore. Il componente di lettura automatica di Google invia proprie metriche d'uso e prestazioni: vedi punto 9</li>
         </ul>
 
         <h2>3. Base Giuridica del Trattamento</h2>
-        <p>Il trattamento dei dati si basa sulle seguenti basi giuridiche (Art. 6 GDPR):</p>
+        <p>Il trattamento dei dati che lasciano il dispositivo si basa sulle seguenti basi giuridiche (Art. 6 GDPR):</p>
         <ul>
-            <li><strong>Esecuzione del contratto (Art. 6(1)(b)):</strong> il trattamento dei dati delle garanzie è necessario per fornirti il servizio di gestione che hai richiesto installando l'app.</li>
-            <li><strong>Consenso (Art. 6(1)(a)):</strong> per funzionalità opzionali come notifiche di scadenza, fotocamera per scontrini e autenticazione biometrica, richiediamo il tuo esplicito consenso revocabile in qualsiasi momento.</li>
+            <li><strong>Esecuzione del contratto (Art. 6(1)(b)):</strong> la verifica dell'abbonamento all'avvio e la gestione di acquisti e ripristini tramite lo store e RevenueCat sono necessarie per fornirti il piano che hai scelto, gratuito o Pro.</li>
+            <li><strong>Legittimo interesse (Art. 6(1)(f)):</strong> le metriche d'uso e prestazioni inviate dal componente di lettura automatica servono a mantenerne il funzionamento affidabile.</li>
         </ul>
+        <p>Fotocamera, libreria foto, notifiche e Face ID / Touch ID sono permessi richiesti dal sistema operativo solo quando usi la funzione corrispondente: puoi negarli o revocarli in qualsiasi momento dalle impostazioni del dispositivo, e il loro uso non comporta l'invio di dati.</p>
 
         <h2>4. Sicurezza dei Dati</h2>
         <p>WarrantyVault implementa le seguenti misure di sicurezza:</p>
         <ul>
-            <li><strong>Cifratura AES-256-CBC:</strong> tutti i campi sensibili del database (nome prodotto, negozio, note, prezzo) sono cifrati singolarmente con IV unico per ogni operazione</li>
-            <li><strong>Cifratura scontrini:</strong> le foto degli scontrini sono cifrate su disco, con hash SHA-256 per verificarne l'integrità</li>
-            <li><strong>Chiavi hardware:</strong> master key protetta da iOS Keychain / Android Keystore (hardware-backed)</li>
-            <li><strong>Autenticazione biometrica:</strong> Face ID / Touch ID / impronta digitale per l'accesso al vault</li>
-            <li><strong>Protezione memoria:</strong> i bytes degli scontrini decifrati vengono azzerati dalla memoria dopo l'uso</li>
-            <li><strong>Nessun backup Android:</strong> <code>android:allowBackup="false"</code> previene l'estrazione dati via ADB</li>
-            <li><strong>Zero cloud:</strong> nessun dato lascia mai il dispositivo</li>
+            <li><strong>Cifratura ChaCha20-Poly1305 (autenticata):</strong> nome del prodotto, venditore, importo, note e foto sono cifrati singolarmente, con un nonce nuovo per ogni operazione. Un dato alterato viene riconosciuto come tale, invece di essere decifrato in un valore sbagliato</li>
+            <li><strong>Dati delle versioni precedenti:</strong> i dati scritti in passato nel formato AES-256-CBC restano leggibili e vengono convertiti in background nel formato autenticato</li>
+            <li><strong>Integrità delle foto:</strong> dopo il salvataggio ogni foto viene riletta e confrontata con la sua impronta SHA-256; se non corrisponde, il salvataggio viene annullato</li>
+            <li><strong>Chiave sul dispositivo:</strong> la chiave è generata sul telefono e conservata nel Keychain di iOS, accessibile solo da questo dispositivo dopo il primo sblocco e non trasferibile ad altri dispositivi, o nel Keystore di Android. Non la conosciamo e non possiamo recuperarla</li>
+            <li><strong>Autenticazione:</strong> Face ID / Touch ID / impronta digitale per l'accesso al vault, con il codice del dispositivo come alternativa</li>
+            <li><strong>Protezione memoria:</strong> i byte delle foto decifrate vengono azzerati dalla memoria dopo l'uso</li>
+            <li><strong>Anteprima nel selettore delle app:</strong> su iPhone l'anteprima viene coperta (iOS non consente a nessuna app di impedire gli screenshot); su Android l'anteprima è nascosta e gli screenshot sono bloccati</li>
+            <li><strong>Promemoria:</strong> le notifiche sono create sul dispositivo e non contengono il nome del prodotto né del venditore</li>
+            <li><strong>Backup esportato:</strong> il file di backup creato dall'app è cifrato con ChaCha20-Poly1305 e con una chiave derivata dalla tua passphrase (PBKDF2-HMAC-SHA256, 210.000 iterazioni)</li>
+            <li><strong>Backup di sistema:</strong> su Android l'archivio è escluso dai backup automatici (<code>android:allowBackup="false"</code>); su iPhone l'archivio cifrato può rientrare nei backup di iCloud o del computer, ma la chiave no. Per questo, su un altro iPhone, un backup ripristinato riporta documenti che l'app non può leggere: l'unico modo per trasferirli è il file di backup creato dall'app (Impostazioni → Backup e ripristino)</li>
         </ul>
 
         <h2>5. Conservazione dei Dati</h2>
-        <p>Tutti i dati sono conservati esclusivamente nella memoria sicura del tuo dispositivo.</p>
-        <p><strong>Durata:</strong> i dati sono conservati fino a quando:</p>
+        <p>I tuoi documenti sono conservati esclusivamente nella memoria del tuo dispositivo, oltre che nelle copie che fai tu (backup di sistema su iPhone, file di backup esportati).</p>
+        <p><strong>Durata:</strong> i dati sul dispositivo sono conservati fino a quando:</p>
         <ul>
             <li>Decidi di eliminarli manualmente dall'app</li>
             <li>Eserciti il diritto all'oblio (Art. 17) tramite la funzione "Distruggi Vault"</li>
             <li>Disinstalli l'applicazione</li>
         </ul>
+        <p>Cancellare dall'app non cancella le copie che hai già fatto: un backup del telefono precedente alla cancellazione o un file di backup esportato. I dati ricevuti da RevenueCat, dagli store e da Google (punto 7) sono conservati da quei soggetti secondo le rispettive informative.</p>
 
         <h2>6. I Tuoi Diritti (GDPR)</h2>
         <p>Ai sensi del Regolamento UE 2016/679 (GDPR), hai i seguenti diritti:</p>
         <ul>
             <li><strong>Diritto di Accesso (Art. 15):</strong> puoi visualizzare tutti i tuoi dati direttamente nell'app in qualsiasi momento.</li>
-            <li><strong>Diritto di Rettifica (Art. 16):</strong> puoi modificare i tuoi dati attraverso l'interfaccia dell'app.</li>
-            <li><strong>Diritto alla Cancellazione (Art. 17):</strong> la funzione "Distruggi Vault" nelle impostazioni elimina permanentemente tutti i dati: database, scontrini cifrati, chiavi di cifratura e preferenze.</li>
-            <li><strong>Diritto alla Limitazione (Art. 18):</strong> puoi eliminare singole garanzie o scontrini in qualsiasi momento.</li>
+            <li><strong>Diritto di Rettifica (Art. 16):</strong> puoi modificare i tuoi dati attraverso l'interfaccia dell'app; importo, note e foto si possono anche rimuovere.</li>
+            <li><strong>Diritto alla Cancellazione (Art. 17):</strong> la funzione "Distruggi Vault" nelle impostazioni elimina permanentemente tutti i dati sul dispositivo: database, foto cifrate, chiavi di cifratura e preferenze.</li>
+            <li><strong>Diritto alla Limitazione (Art. 18):</strong> puoi eliminare singole garanzie o foto in qualsiasi momento.</li>
+            <li><strong>Esportazione:</strong> Impostazioni → Backup e ripristino crea un file cifrato con i tuoi documenti; dal dettaglio di ogni documento puoi generare una bozza di richiesta in PDF.</li>
         </ul>
         <div class="highlight">
-            <p><strong>Distruggi Vault</strong> esegue una cancellazione completa e irreversibile: elimina il file database SQLite, tutti gli scontrini cifrati dal disco, le chiavi di cifratura dal Keychain/Keystore e tutte le preferenze dell'app.</p>
+            <p><strong>Distruggi Vault</strong> esegue una cancellazione completa e irreversibile sul dispositivo: elimina il file database SQLite e i suoi file ausiliari, tutte le foto cifrate, gli archivi messi da parte da un recupero precedente, le chiavi di cifratura dal Keychain/Keystore e le preferenze dell'app. Se l'app viene chiusa a metà, la cancellazione viene completata al successivo avvio. Non cancella i dati di acquisto conservati dallo store e da RevenueCat né le metriche già inviate a Google: per richieste su quei dati scrivi all'indirizzo del punto 12.</p>
         </div>
 
         <h2>7. Trasferimento Dati</h2>
+        <p>Lasciano il dispositivo soltanto i seguenti dati:</p>
+        <ul>
+            <li><strong>RevenueCat, a ogni avvio dell'app, anche se non acquisti nulla:</strong> l'app si collega a RevenueCat per verificare se hai un abbonamento attivo. RevenueCat crea e registra un identificatore anonimo per questa installazione e riceve le informazioni sugli acquisti e sui ripristini fatti con l'app. Non forniamo il tuo nome, la tua email o un identificatore pubblicitario, e non trasmettiamo nessuno dei tuoi documenti.</li>
+            <li><strong>App Store / Google Play, se acquisti o ripristini:</strong> l'acquisto passa dallo store secondo le sue regole.</li>
+            <li><strong>Google, se usi la lettura automatica delle ricevute:</strong> il componente Google ML Kit invia a Google metriche d'uso e prestazioni (vedi punto 9).</li>
+            <li><strong>Backup di sistema su iPhone:</strong> se hai attivo il backup di iCloud o del computer, l'archivio cifrato vi può essere incluso, senza la chiave.</li>
+            <li><strong>File esportati da te:</strong> il file di backup (cifrato con la tua passphrase) e la bozza di richiesta in PDF (<strong>non</strong> cifrata, contiene i dati del documento) finiscono dove scegli di salvarli o inviarli.</li>
+        </ul>
         <div class="highlight">
-            <p><strong>Nessun trasferimento:</strong> i tuoi dati non vengono mai trasferiti a terzi, server remoti o paesi al di fuori dell'UE. WarrantyVault è un'app completamente offline.</p>
+            <p><strong>Trasferimenti fuori dall'UE:</strong> RevenueCat, Apple e Google possono trattare questi dati anche al di fuori dell'Unione Europea, in particolare negli Stati Uniti, secondo le rispettive informative indicate ai punti 8 e 9.</p>
         </div>
 
         <h2>8. Acquisti In-App</h2>
@@ -202,17 +219,19 @@
             <li><strong>Apple App Store</strong> (iOS) — <a href="https://www.apple.com/legal/privacy/">Privacy Policy Apple</a></li>
             <li><strong>Google Play Store</strong> (Android) — <a href="https://policies.google.com/privacy">Privacy Policy Google</a></li>
         </ul>
-        <p>La validazione degli acquisti avviene tramite <strong>RevenueCat</strong> in modalità anonima (nessun identificativo utente personale). RevenueCat riceve solo lo stato dell'entitlement, non i dati delle tue garanzie.</p>
+        <p>La verifica degli acquisti avviene tramite <strong>RevenueCat</strong> in modalità anonima: nessun account e nessun identificatore personale fornito da noi, solo l'identificatore anonimo creato da RevenueCat. Il collegamento avviene a ogni avvio dell'app, anche senza acquisti, per sapere se hai un abbonamento attivo. RevenueCat riceve le informazioni sugli acquisti, non i dati delle tue garanzie.</p>
         <p><a href="https://www.revenuecat.com/privacy">Privacy Policy RevenueCat</a></p>
 
         <h2>9. Elaborazione OCR</h2>
-        <p>La scansione OCR degli scontrini (funzionalità PRO) avviene <strong>interamente sul dispositivo</strong> tramite Google ML Kit on-device. Nessuna immagine o testo estratto viene mai trasmesso esternamente.</p>
+        <p>La lettura automatica degli scontrini avviene <strong>sul dispositivo</strong> tramite Google ML Kit, con il modello di riconoscimento incluso nell'app. WarrantyVault non invia a nessuno l'immagine né il testo letto, e il testo letto non viene salvato: ogni valore proposto va confermato da te. Il piano gratuito include 3 letture automatiche; con PRO sono illimitate.</p>
+        <p>Il componente Google ML Kit invia a Google metriche d'uso e prestazioni della funzione. Secondo la dichiarazione che Google allega al componente, questi dati non sono collegati alla tua identità e non sono usati per tracciamento; comprendono un identificatore del dispositivo, dati sulle interazioni con la funzione, dati di prestazione e di diagnostica e altre categorie che Google non specifica. Se non usi la lettura automatica puoi inserire tutti i dati a mano. <a href="https://policies.google.com/privacy">Privacy Policy Google</a></p>
 
         <h2>10. Minori</h2>
         <p>WarrantyVault non è destinata a minori di 16 anni. Non raccogliamo consapevolmente dati di minori.</p>
 
         <h2>11. Modifiche alla Privacy Policy</h2>
-        <p>Eventuali modifiche a questa policy saranno pubblicate su questa pagina con data di efficacia aggiornata.</p>
+        <p>Eventuali modifiche a questa policy saranno pubblicate su questa pagina con data di aggiornamento.</p>
+        <p>La versione del 10 febbraio 2026 indicava la cifratura AES-256-CBC e affermava che nessun dato lasciasse il dispositivo. Non era esatta: l'app usa ChaCha20-Poly1305 per i dati nuovi e contatta RevenueCat a ogni avvio, e il componente di lettura automatica invia metriche a Google. Questa versione lo corregge.</p>
 
         <h2>12. Contatti</h2>
         <p>Per esercitare i tuoi diritti o per qualsiasi domanda sulla privacy:</p>
