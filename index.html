@@ -121,10 +121,10 @@
         <div class="subtitle">Il tuo vault personale per le garanzie</div>
 
         <h1>Privacy Policy</h1>
-        <div class="effective">Ultimo aggiornamento: 15 novembre 2026</div>
+        <div class="effective">Ultimo aggiornamento: 7 dicembre 2026</div>
 
         <div class="highlight">
-            <p><strong>In breve:</strong> WarrantyVault conserva garanzie, scontrini e foto <strong>sul tuo dispositivo</strong>, cifrati con ChaCha20-Poly1305 e con una chiave che resta nel portachiavi del telefono. Non serve un account, non c'è pubblicità e non c'è tracciamento. I tuoi documenti non vengono caricati su server nostri: non ne abbiamo. Lasciano il dispositivo soltanto i dati descritti al punto 7: la verifica dell'abbonamento tramite RevenueCat, a ogni avvio dell'app anche se non acquisti nulla; le metriche d'uso del componente di lettura automatica (Google ML Kit), quando usi quella funzione; su iPhone, l'archivio cifrato (senza la chiave) nei backup di sistema, se li hai attivi; i file che decidi tu di esportare.</p>
+            <p><strong>In breve:</strong> WarrantyVault conserva garanzie, scontrini e foto <strong>sul tuo dispositivo</strong>, cifrati con ChaCha20-Poly1305 e con una chiave che resta nel portachiavi del telefono. Non serve un account, non c'è pubblicità e non c'è tracciamento. I tuoi documenti non vengono caricati su server nostri: non ne abbiamo. Lasciano il dispositivo soltanto i dati descritti al punto 7: la verifica dell'abbonamento tramite RevenueCat, a ogni avvio dell'app anche se non acquisti nulla; le metriche d'uso del componente Google ML Kit, quando applicabile; su iPhone, l'archivio cifrato (senza la chiave) nei backup di sistema, se li hai attivi; i file che decidi tu di esportare.</p>
         </div>
 
         <h2>1. Titolare del Trattamento</h2>
@@ -136,9 +136,9 @@
         <h2>2. Dati Trattati</h2>
         <p><strong>Sul tuo dispositivo</strong>, WarrantyVault conserva:</p>
         <ul>
-            <li><strong>Dati cifrati:</strong> nome del prodotto, nome del venditore, importo pagato e note</li>
-            <li><strong>Foto delle prove d'acquisto:</strong> cifrate su disco, con un'impronta SHA-256 per verificarne l'integrità</li>
-            <li><strong>Dati non cifrati:</strong> categoria, data di acquisto, durata della garanzia e data di scadenza. Servono all'app per ordinare e filtrare l'elenco senza decifrare l'intero archivio: chi ottenesse il file dell'archivio potrebbe ricostruire <em>quando</em> hai comprato qualcosa e per quanto tempo è coperto, ma non <em>che cosa</em> né <em>dove</em></li>
+            <li><strong>Dati cifrati:</strong> nome e marca del prodotto, numero seriale, numero della fattura, nome e contatti del venditore, importo pagato e note</li>
+            <li><strong>Foto delle prove e altri allegati:</strong> cifrate su disco, con un'impronta SHA-256 per verificarne l'integrità</li>
+            <li><strong>Dati non cifrati:</strong> categoria, data di acquisto, durata della garanzia e data di scadenza. Il tipo degli allegati e le relative impronte risiedono anch’essi nel database locale. Questi dati servono all'app per ordinare e filtrare l'elenco senza decifrare l'intero archivio: chi ottenesse il file dell'archivio potrebbe ricostruire <em>quando</em> hai comprato qualcosa e per quanto tempo è coperto, ma non <em>che cosa</em> né <em>dove</em></li>
             <li><strong>Preferenze tecniche:</strong> attivazione dei promemoria, numero di letture automatiche già usate, completamento della presentazione iniziale</li>
             <li><strong>Chiavi di cifratura:</strong> generate sul dispositivo e conservate nel Keychain (iOS) o nel Keystore (Android)</li>
         </ul>
@@ -146,7 +146,7 @@
         <p><strong>Dati NON raccolti:</strong></p>
         <ul>
             <li>Dati di geolocalizzazione</li>
-            <li>Dati di identificazione personale (nome, email, telefono): non esiste un account</li>
+            <li>Dati di account (nome, email, telefono dell’utente). I contatti del venditore che scegli di registrare restano nell’archivio cifrato sul dispositivo</li>
             <li>Dati della carta o del metodo di pagamento: gli acquisti sono gestiti dallo store</li>
             <li>Contatti o rubrica</li>
             <li>Cronologia di navigazione</li>
@@ -165,7 +165,7 @@
         <h2>4. Sicurezza dei Dati</h2>
         <p>WarrantyVault implementa le seguenti misure di sicurezza:</p>
         <ul>
-            <li><strong>Cifratura ChaCha20-Poly1305 (autenticata):</strong> nome del prodotto, venditore, importo, note e foto sono cifrati singolarmente, con un nonce nuovo per ogni operazione. Un dato alterato viene riconosciuto come tale, invece di essere decifrato in un valore sbagliato</li>
+            <li><strong>Cifratura ChaCha20-Poly1305 (autenticata):</strong> i campi contrassegnati come cifrati al punto 2 e le immagini degli allegati sono cifrati singolarmente, con un nonce nuovo per ogni operazione. Un dato alterato viene riconosciuto come tale, invece di essere decifrato in un valore sbagliato</li>
             <li><strong>Dati delle versioni precedenti:</strong> i dati scritti in passato nel formato AES-256-CBC restano leggibili e vengono convertiti in background nel formato autenticato</li>
             <li><strong>Integrità delle foto:</strong> dopo il salvataggio ogni foto viene riletta e confrontata con la sua impronta SHA-256; se non corrisponde, il salvataggio viene annullato</li>
             <li><strong>Chiave sul dispositivo:</strong> la chiave è generata sul telefono e conservata nel Keychain di iOS, accessibile solo da questo dispositivo dopo il primo sblocco e non trasferibile ad altri dispositivi, o nel Keystore di Android. Non la conosciamo e non possiamo recuperarla</li>
@@ -205,7 +205,7 @@
         <ul>
             <li><strong>RevenueCat, a ogni avvio dell'app, anche se non acquisti nulla:</strong> l'app si collega a RevenueCat per verificare se hai un abbonamento attivo. RevenueCat crea e registra un identificatore anonimo per questa installazione e riceve le informazioni sugli acquisti e sui ripristini fatti con l'app. Non forniamo il tuo nome, la tua email o un identificatore pubblicitario, e non trasmettiamo nessuno dei tuoi documenti.</li>
             <li><strong>App Store / Google Play, se acquisti o ripristini:</strong> l'acquisto passa dallo store secondo le sue regole.</li>
-            <li><strong>Google, se usi la lettura automatica delle ricevute:</strong> il componente Google ML Kit invia a Google metriche d'uso e prestazioni (vedi punto 9).</li>
+            <li><strong>Google ML Kit:</strong> il componente può inviare a Google metriche d’uso e prestazioni. Consulta il punto 9 per il motore usato dal tuo dispositivo.</li>
             <li><strong>Backup di sistema su iPhone:</strong> se hai attivo il backup di iCloud o del computer, l'archivio cifrato vi può essere incluso, senza la chiave.</li>
             <li><strong>File esportati da te:</strong> il file di backup (cifrato con la tua passphrase) e la bozza di richiesta in PDF (<strong>non</strong> cifrata, contiene i dati del documento) finiscono dove scegli di salvarli o inviarli.</li>
         </ul>
@@ -223,8 +223,8 @@
         <p><a href="https://www.revenuecat.com/privacy">Privacy Policy RevenueCat</a></p>
 
         <h2>9. Elaborazione OCR</h2>
-        <p>La lettura automatica degli scontrini avviene <strong>sul dispositivo</strong> tramite Google ML Kit, con il modello di riconoscimento incluso nell'app. WarrantyVault non invia a nessuno l'immagine né il testo letto, e il testo letto non viene salvato: ogni valore proposto va confermato da te. Il piano gratuito include 3 letture automatiche; con PRO sono illimitate.</p>
-        <p>Il componente Google ML Kit invia a Google metriche d'uso e prestazioni della funzione. Secondo la dichiarazione che Google allega al componente, questi dati non sono collegati alla tua identità e non sono usati per tracciamento; comprendono un identificatore del dispositivo, dati sulle interazioni con la funzione, dati di prestazione e di diagnostica e altre categorie che Google non specifica. Se non usi la lettura automatica puoi inserire tutti i dati a mano. <a href="https://policies.google.com/privacy">Privacy Policy Google</a></p>
+        <p>La lettura automatica di ricevute e seriali avviene <strong>sul dispositivo</strong>. Dalla versione 2.2.0, l’app per iPhone usa Apple Vision e può passare a Google ML Kit in caso di errore o lettura insufficiente. Android e le versioni iPhone precedenti usano Google ML Kit. WarrantyVault non trasmette l’immagine o il testo OCR. L’app conserva i soli valori che confermi e salvi nella scheda. Il piano gratuito include 3 letture automatiche. PRO offre letture illimitate.</p>
+        <p>Il componente Google ML Kit può inviare a Google metriche d’uso e prestazioni della funzione. Secondo la dichiarazione che Google allega al componente, questi dati non sono collegati alla tua identità e non sono usati per tracciamento; comprendono un identificatore del dispositivo, dati sulle interazioni con la funzione, dati di prestazione e di diagnostica e altre categorie che Google non specifica. Se non usi la lettura automatica puoi inserire tutti i dati a mano. <a href="https://policies.google.com/privacy">Privacy Policy Google</a></p>
 
         <h2>10. Minori</h2>
         <p>WarrantyVault non è destinata a minori di 16 anni. Non raccogliamo consapevolmente dati di minori.</p>
